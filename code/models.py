@@ -45,9 +45,12 @@ def build_world(seed=0):
     rng = np.random.default_rng(seed)
     nodes = [
         Node("cloud-eu", "cloud", 180, 50, make_carbon(rng, 300, 60), np.ones(HOURS, int)),
-        Node("edge-a", "edge", 25, 10, make_carbon(rng, 120, 80), make_connectivity(rng, 0.10, 0.4)),
+             # edge-a: greenest (renewable-powered) but flaky link, slowest edge
+        Node("edge-a", "edge", 40, 10, make_carbon(rng, 120, 80), make_connectivity(rng, 0.10, 0.4)),
+        # edge-b: middle on everything
         Node("edge-b", "edge", 30, 10, make_carbon(rng, 200, 70), make_connectivity(rng, 0.05, 0.5)),
-        Node("edge-c", "edge", 40, 10, make_carbon(rng, 450, 50), make_connectivity(rng, 0.02, 0.6)),
+        # edge-c: fastest and very stable, but a carbon-heavy grid
+        Node("edge-c", "edge", 25, 10, make_carbon(rng, 450, 50), make_connectivity(rng, 0.02, 0.6)),
     ]
     workloads = [
         Workload(i, int(rng.integers(0, HOURS - 3)), float(rng.uniform(0.5, 2.0)), int(rng.integers(1, 4)))
